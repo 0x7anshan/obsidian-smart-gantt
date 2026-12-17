@@ -6,7 +6,7 @@ import {
 	GanttDateSpan,
 	listItemText,
 	spanFromTaskDates,
-	stripTaskDateTokens,
+	stripMarkedDateTokens,
 } from "./lib/taskDates";
 import {TFile} from "obsidian";
 import {Node} from "unist";
@@ -43,7 +43,7 @@ export default class TimelineExtractor {
 
 
 	private spanFromChrono(text: string): { span: GanttDateSpan; parsedResult: ParsedResult } | null {
-		const cleaned = stripTaskDateTokens(text);
+		const cleaned = stripMarkedDateTokens(text);
 		if (!cleaned) return null;
 		const parsedResults = this.customChrono.parse(cleaned);
 		if (!parsedResults || parsedResults.length === 0) return null;

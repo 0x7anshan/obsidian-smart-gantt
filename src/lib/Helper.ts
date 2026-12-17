@@ -3,6 +3,7 @@ import {EditorPosition, MarkdownPostProcessorContext, MarkdownView, WorkspaceLea
 import {TimelineExtractorResultNg} from "@/TimelineExtractor";
 import {
 	applyDataviewDates,
+	applyOrderedDates,
 	applyTasksEmojiDates,
 	formatIsoDate,
 } from "@/lib/taskDates";
@@ -70,6 +71,9 @@ export class Helper {
 			if (line === undefined) return content
 
 			switch (result.span?.source) {
+				case "ordered":
+					line = applyOrderedDates(line, start, end)
+					break
 				case "tasks":
 					line = applyTasksEmojiDates(line, start, end)
 					break
