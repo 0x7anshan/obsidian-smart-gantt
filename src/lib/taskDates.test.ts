@@ -10,6 +10,7 @@ import {
 	spanFromTaskDates,
 	stripMarkedDateTokens,
 	stripTaskDateTokens,
+	taskLabelText,
 } from "./taskDates";
 
 const d = (iso: string) => {
@@ -183,6 +184,29 @@ describe("stripTaskDateTokens", () => {
 describe("stripMarkedDateTokens", () => {
 	it("keeps bare ISO dates for chrono", () => {
 		assert.equal(stripMarkedDateTokens("Ship 2026-12-15 🛫 2026-12-10"), "Ship 2026-12-15");
+	});
+});
+
+describe("taskLabelText", () => {
+	it("cuts at the first metadata emoji and everything after it", () => {
+		assert.equal(taskLabelText("完成采集模块 ⏫ ⛔ h52tt5ld, 5xgzveas"), "完成采集模块");
+		assert.equal(taskLabelText("解决爬虫方案 ⏫ 🆔 5xgzveas"), "解决爬虫方案");
+		assert.equal(taskLabelText("部署 SearXNG 🔽"), "部署 SearXNG");
+	});
+
+	it("keeps text without emojis unchanged", () => {
+		assert.equal(
+			taskLabelText("达成指标：以100家企业为主体采集入库"),
+			"达成指标：以100家企业为主体采集入库",
+		);
+	});
+
+	it("cuts at a date emoji and drops everything after it", () => {
+		assert.equal(taskLabelText("选定技术栈 🛫 2026-12-15 ✅ 2026-12-17 #work"), "选定技术栈");
+	});
+
+	it("still strips bare dates when there is no emoji", () => {
+		assert.equal(taskLabelText("选定技术栈 2026-12-15 2026-12-17 #work"), "选定技术栈 #work");
 	});
 });
 

@@ -1,10 +1,10 @@
 import {ListItem} from "mdast";
 import type {TimelineExtractorResultNg} from "@/TimelineExtractor";
-import {listItemText, stripTaskDateTokens} from "@/lib/taskDates";
+import {listItemText, taskLabelText} from "@/lib/taskDates";
 import {GanttTask, GanttZoom} from "./types";
 
 export function nodeText(node: unknown): string {
-	const text = stripTaskDateTokens(listItemText(node as Parameters<typeof listItemText>[0])).trim();
+	const text = taskLabelText(listItemText(node as Parameters<typeof listItemText>[0])).trim();
 	return text || "Untitled task";
 }
 

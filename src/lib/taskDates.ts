@@ -149,6 +149,15 @@ export function stripTaskDateTokens(text: string): string {
 	);
 }
 
+const EMOJI_BOUNDARY = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]/u;
+
+/** Task text shown in Gantt labels: drop the first emoji and everything after it. */
+export function taskLabelText(text: string): string {
+	const emoji = EMOJI_BOUNDARY.exec(text);
+	const beforeEmoji = emoji ? text.slice(0, emoji.index) : text;
+	return stripTaskDateTokens(beforeEmoji).trim();
+}
+
 /** Strip only emoji-marked dates before chrono, leaving bare ISO dates for it. */
 export function stripMarkedDateTokens(text: string): string {
 	const withoutFields = stripDataviewFields(text);

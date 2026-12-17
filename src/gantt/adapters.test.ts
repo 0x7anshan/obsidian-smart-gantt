@@ -37,4 +37,10 @@ describe("Gantt task labels", () => {
 
 		assert.equal(resultToGanttTask(result)?.name, "选定技术栈");
 	});
+
+	it("cuts off metadata emojis and the text that follows them", () => {
+		assert.equal(nodeText(taskNode("完成采集模块 ⏫ ⛔ h52tt5ld, 5xgzveas")), "完成采集模块");
+		assert.equal(nodeText(taskNode("解决爬虫方案 ⏫ 🆔 5xgzveas")), "解决爬虫方案");
+		assert.equal(nodeText(taskNode("部署 SearXNG 🔽")), "部署 SearXNG");
+	});
 });
