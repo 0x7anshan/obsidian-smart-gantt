@@ -1,4 +1,5 @@
 import {Node, Parent} from "unist";
+import {stripSlashTaskMarker} from "./taskStatus";
 
 const ISO_DATE = /(\d{4}-\d{2}-\d{2})/;
 const DATAVIEW_START = /\[start::\s*([^\]]+?)\s*]/i;
@@ -153,8 +154,9 @@ const EMOJI_BOUNDARY = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]/u;
 
 /** Task text shown in Gantt labels: drop the first emoji and everything after it. */
 export function taskLabelText(text: string): string {
-	const emoji = EMOJI_BOUNDARY.exec(text);
-	const beforeEmoji = emoji ? text.slice(0, emoji.index) : text;
+	const withoutMarker = stripSlashTaskMarker(text);
+	const emoji = EMOJI_BOUNDARY.exec(withoutMarker);
+	const beforeEmoji = emoji ? withoutMarker.slice(0, emoji.index) : withoutMarker;
 	return stripTaskDateTokens(beforeEmoji).trim();
 }
 

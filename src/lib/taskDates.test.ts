@@ -208,6 +208,11 @@ describe("taskLabelText", () => {
 	it("still strips bare dates when there is no emoji", () => {
 		assert.equal(taskLabelText("选定技术栈 2026-12-15 2026-12-17 #work"), "选定技术栈 #work");
 	});
+
+	it("removes the custom slash task marker from labels", () => {
+		assert.equal(taskLabelText("[/] 选定技术栈 2026-12-15 2026-12-17"), "选定技术栈");
+		assert.equal(taskLabelText("[/] 解决爬虫方案 ⏫ 🆔 5xgzveas"), "解决爬虫方案");
+	});
 });
 
 describe("applyOrderedDates", () => {

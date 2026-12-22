@@ -8,6 +8,7 @@ import {Checkbox} from "./Checkbox";
 import {Label} from "@/component/Label";
 import {Separator} from "@/component/Separator";
 import {ResizableHandle, ResizablePanel, ResizablePanelGroup} from "@/component/ResizablePanel";
+import {setTaskCheckboxChecked} from "@/lib/taskStatus";
 
 const TodoList = (props: {
 	todos: TimelineExtractorResultNg[],
@@ -120,9 +121,7 @@ const TaskList = (props: {
 				const lines = content.split("\n")
 				const line = lines[lineIndex]
 				if (line === undefined) return content
-				lines[lineIndex] = checkedQ
-					? line.replace("[ ]", "[x]")
-					: line.replace("[x]", "[ ]")
+				lines[lineIndex] = setTaskCheckboxChecked(line, checkedQ)
 				return lines.join("\n")
 			})
 		}, []

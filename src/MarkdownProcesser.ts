@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import {Node, Parent} from "unist"
 import {ListItem} from "mdast"
+import {isSlashTaskItem} from "./lib/taskStatus";
 
 export type NodeFromParseTree = {
 	node: Node,
@@ -42,8 +43,10 @@ export default class MarkdownProcesser {
 		, settings: SmartGanttSettings) {
 
 		if (node.type == "listItem") {
-			const checked = (node as ListItem).checked
-			if (settings.doneShowQ && checked === true || settings.todoShowQ && checked === false) {
+			const listItem = node as ListItem
+			const checked = listItem.checked
+			const isTodo = checked === false || isSlashTaskItem(listItem)
+			if (settings.doneShowQ && checked === true || settings.todoShowQ && isTodo) {
 				this.nodes.push({
 					node,
 					file
